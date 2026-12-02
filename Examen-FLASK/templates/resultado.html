@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Resultado</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .contenedor {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+        }
+        h1 { color: #0c6b82; margin-bottom: 10px; }
+        .calificacion { font-size: 72px; font-weight: bold; color: #4facfe; margin: 15px 0; }
+        .detalle { font-size: 18px; color: #555; margin-bottom: 25px; }
+        .mensaje {
+            font-size: 24px;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        .aprobado { background: #d4edda; color: #155724; }
+        .reprobado { background: #f8d7da; color: #721c24; }
+        button {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>📊 Resultado del Examen</h1>
+        <div class="calificacion">{{ calificacion }}</div>
+        <div class="detalle">
+            Aciertos: <strong>{{ aciertos }}</strong> de <strong>{{ total }}</strong> preguntas
+        </div>
+        
+        {% if aprobado %}
+        <div class="mensaje aprobado">🎉 ¡Aprobado!</div>
+        <p style="color: #555; margin-bottom: 25px;">¡Felicidades, excelente trabajo! ✨</p>
+        {% else %}
+        <div class="mensaje reprobado">📝 Reprobado</div>
+        <p style="color: #555; margin-bottom: 25px;">No te rindas, ¡puedes mejorar! 💪</p>
+        {% endif %}
+        
+        <button onclick="location.href='/'">🔄 Volver a intentar</button>
+    </div>
+</body>
+</html>

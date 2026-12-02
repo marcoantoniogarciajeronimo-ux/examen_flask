@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📝 Examen de Conocimientos</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .contenedor {
+            max-width: 750px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        h1 { text-align: center; color: #0c6b82; margin-bottom: 30px; }
+        .categoria {
+            background: #e8f4f8;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #0c6b82;
+            font-weight: bold;
+            margin: 25px 0 15px;
+        }
+        .pregunta {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #4facfe;
+        }
+        .pregunta h3 { margin: 0 0 12px 0; font-size: 16px; color: #333; }
+        .opcion { display: block; margin: 8px 0; cursor: pointer; }
+        input[type="text"] {
+            padding: 8px 12px;
+            border: 2px solid #4facfe;
+            border-radius: 5px;
+            font-size: 15px;
+            width: 60%;
+        }
+        button {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+        button:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>📋 Examen de Conocimientos</h1>
+        <form action="/resultado" method="POST">
+            
+            <div class="categoria">📌 I. Selección única (15 pts)</div>
+            {% for p in preguntas if p.tipo == 'opcion' %}
+            <div class="pregunta">
+                <h3>{{ p.id }}. {{ p.pregunta }}</h3>
+                {% set letras = ['a', 'b', 'c', 'd'] %}
+                {% for op in p.opciones %}
+                <label class="opcion">
+                    <input type="radio" name="p{{ p.id }}" value="{{ letras[loop.index0] }}" required>
+                    {{ letras[loop.index0] }}) {{ op }}
+                </label>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            
+            <div class="categoria">✅ II. Verdadero o Falso (5 pts)</div>
+            {% for p in preguntas if p.tipo == 'vf' %}
+            <div class="pregunta">
+                <h3>{{ p.id }}. {{ p.pregunta }}</h3>
+                <label style="margin-right: 25px; cursor: pointer;">
+                    <input type="radio" name="p{{ p.id }}" value="Verdadero" required> ✅ Verdadero
+                </label>
+                <label style="cursor: pointer;">
+                    <input type="radio" name="p{{ p.id }}" value="Falso" required> ❌ Falso
+                </label>
+            </div>
+            {% endfor %}
+            
+            <div class="categoria">✏️ III. Completa la oración (5 pts)</div>
+            {% for p in preguntas if p.tipo == 'completar' %}
+            <div class="pregunta">
+                <h3>{{ p.id }}. {{ p.pregunta }}</h3>
+                <input type="text" name="p{{ p.id }}" placeholder="Escribe tu respuesta aquí..." required>
+            </div>
+            {% endfor %}
+            
+            <button type="submit">📤 Enviar Examen</button>
+        </form>
+    </div>
+</body>
+</html>
